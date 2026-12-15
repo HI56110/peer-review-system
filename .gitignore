@@ -15,3 +15,6 @@ npm-debug.log*
 Thumbs.db
 # 课程原始作业文档（不纳入公开仓库）
 assignment.docx
+# 运行时数据与生成报告
+data/
+report.html
