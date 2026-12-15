@@ -10,7 +10,9 @@
     "lint:fix": "eslint . --fix",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "cli": "ts-node src/cli.ts"
+    "cli": "ts-node src/cli.ts",
+    "build:web": "tsc -p tsconfig.web.json",
+    "web": "npm run build:web && node scripts/serve.js"
   },
   "devDependencies": {
     "@eslint/js": "9.17.0",

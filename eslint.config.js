@@ -7,6 +7,7 @@ module.exports = tseslint.config(
       'dist/**',
       'coverage/**',
       'node_modules/**',
+      'web/build/**',
       'eslint.config.js',
       'jest.config.js',
     ],
@@ -18,6 +19,37 @@ module.exports = tseslint.config(
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/explicit-function-return-type': 'off',
+    },
+  },
+  {
+    files: ['web/**/*.ts'],
+    languageOptions: {
+      globals: {
+        window: 'readonly',
+        document: 'readonly',
+        localStorage: 'readonly',
+        location: 'readonly',
+        Blob: 'readonly',
+        URL: 'readonly',
+        HTMLElement: 'readonly',
+        Event: 'readonly',
+        console: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['scripts/**/*.js'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+    languageOptions: {
+      globals: {
+        require: 'readonly',
+        module: 'readonly',
+        __dirname: 'readonly',
+        process: 'readonly',
+        console: 'readonly',
+      },
     },
   },
   {

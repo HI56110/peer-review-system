@@ -2,6 +2,7 @@
 node_modules/
 # 构建产物
 dist/
+web/build/
 # 测试覆盖率
 coverage/
 # 环境变量
