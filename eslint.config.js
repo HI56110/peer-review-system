@@ -30,6 +30,8 @@ module.exports = tseslint.config(
         expect: 'readonly',
         beforeEach: 'readonly',
         afterEach: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
         jest: 'readonly',
       },
     },
