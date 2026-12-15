@@ -25,7 +25,8 @@
 | 语言与运行时 | **TypeScript + Node.js** | `strict` 模式，禁止 `any` |
 | 测试框架 | **Jest + ts-jest** | 单元测试与覆盖率 |
 | 代码检查 | **ESLint 9（flat config）+ tsc** | 静态检查与类型校验 |
-| CI 流水线 | **GitHub Actions** | PR 触发：typecheck → lint → test |
+| CI 流水线 | **GitHub Actions** | PR 触发：typecheck → lint → test → build |
+| 前端界面 | **原生 TypeScript + ES Module（零依赖）** | 独立 `tsconfig.web.json` 编译，浏览器直接运行 |
 | 全局 AI 规范 | [prompt_contract.md](./prompt_contract.md) | 约束 AI 的行为边界 |
 
 ---
@@ -236,6 +237,7 @@ npm run typecheck    # 类型检查
 npm run lint         # 代码检查
 npm test             # 单元测试
 npm run test:coverage
+npm run web          # 编译并启动 Web 界面（http://localhost:5173）
 ```
 
 全部通过即代表本地环境配置成功。
@@ -275,7 +277,27 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 六、目录结构
+## 六、Web 界面（可交互演示）
+
+命令行之外，系统还提供一套**零依赖的浏览器界面**：`npm run web` 会先用 `tsconfig.web.json` 把 `web/` 编译为 ES Module，再由 `scripts/serve.js`（Node 原生 `http`）托管到 `http://localhost:5173`。
+
+界面共七个页签，全部直接调用 `src/` 下的领域模块，不存在第二套业务逻辑：
+
+| 页签 | 演示内容 | 调用的模块 |
+| --- | --- | --- |
+| 总览 | 统计卡片、贡献度排名、得分柱状图、自评/互评雷达图、异常互评提示 | `score.ts`、`report.ts`、`anomaly.ts`、`selfReview.ts` |
+| 组队与角色 | 人数与截止时间规则、角色下拉即时轮换、权限说明 | `team.ts`、`permission.ts` |
+| 任务看板 | 三列看板、前置任务未完成时卡片置灰且按钮禁用、新增带依赖任务 | `task.ts` |
+| 阶段交付 | 成员 × 节点矩阵、点击提交后自动计算迟交天数与扣分 | `milestone.ts` |
+| 互评 | 量表三维滑块、加权总分实时预览、评语必填、最近互评记录 | `rubric.ts`、`groupReview.ts` |
+| 自评对照 | 自评表单（可匿名）、自评 vs 互评差值表 | `selfReview.ts` |
+| 过程报告 | 内联 iframe 预览、一键导出独立 HTML 报告 | `report.ts` |
+
+界面状态保存在浏览器 `localStorage`（键 `peer-review-web:v1`），首次打开加载内置演示数据，右上角可一键重置。`web/state.ts`（状态迁移）与 `web/render.ts`（渲染）均为纯函数并有单元测试覆盖，`web/main.ts` 只负责 DOM 事件绑定。
+
+---
+
+## 七、目录结构
 
 ```
 .
@@ -296,6 +318,14 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 │   ├── report.ts         # HTML 结果看板生成
 │   └── cli.ts            # 命令行入口
 ├── tests/                # 单元测试（Given-When-Then）
+├── web/                  # 浏览器界面（零依赖 ES Module）
+│   ├── index.html        # 页面骨架与七个页签
+│   ├── styles.css        # 深色仪表盘样式
+│   ├── state.ts          # 应用状态、演示数据与状态迁移
+│   ├── render.ts         # 各面板渲染（纯函数，可测试）
+│   └── main.ts           # DOM 事件绑定与持久化
+├── scripts/
+│   └── serve.js          # 零依赖静态服务器
 ├── .github/
 │   ├── workflows/ci.yml  # GitHub Actions 流水线
 │   ├── ISSUE_TEMPLATE/   # 需求 Issue 模板（含验收标准）
@@ -308,12 +338,13 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 ├── jest.config.js
 ├── eslint.config.js
 ├── tsconfig.json
+├── tsconfig.web.json     # Web 界面构建配置（ES Module）
 └── package.json
 ```
 
 ---
 
-## 七、开发流程（人机协作闭环）
+## 八、开发流程（人机协作闭环）
 
 ```
 GitHub Issue（含验收标准）
@@ -330,11 +361,12 @@ GitHub Issue（含验收标准）
 
 ---
 
-## 八、质量门禁
+## 九、质量门禁
 
 | 检查 | 命令 | 触发时机 |
 | --- | --- | --- |
 | 类型检查 | `npm run typecheck` | 每次 push / PR |
 | 代码检查 | `npm run lint` | 每次 push / PR |
 | 单元测试 | `npm test` | 每次 push / PR |
+| Web 构建 | `npm run build:web` | 每次 push / PR |
 | CI 状态 | GitHub Actions | PR 合并前必须为绿 |
