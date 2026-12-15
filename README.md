@@ -30,7 +30,70 @@
 
 ---
 
-## 三、快速开始
+## 三、需求契约（Given-When-Then）
+
+本项目采用**契约驱动**：每个功能在实现前先明确验收标准，单元测试与之一一对应。
+
+### 3.1 成员管理
+
+```gherkin
+Scenario: 添加合法成员
+  Given 小组中尚无同名成员
+  When  执行 add-member 添加「李四」
+  Then  成员列表新增一条记录，并持久化到 data/group.json
+
+Scenario: 拒绝重复姓名
+  Given 已存在名为「张三」的成员
+  When  再次添加姓名「张三」
+  Then  返回「成员姓名重复」错误，且不写入数据
+```
+
+### 3.2 提交互评
+
+```gherkin
+Scenario: 正常提交互评
+  Given 张三(m1) 与 李四(m2) 均在本组
+  When  张三对李四提交互评，三维度均为 4 分
+  Then  记录一条互评并持久化
+
+Scenario: 禁止自评
+  Given 成员 m1 存在
+  When  m1 对 m1 提交互评
+  Then  返回「禁止自评」错误
+
+Scenario: 分值越界
+  Given 合法成员
+  When  提交 contribution=6 的互评
+  Then  返回「分数必须为 1-5」错误
+```
+
+### 3.3 综合得分与排名
+
+```gherkin
+Scenario: 计算综合得分
+  Given 李四收到两条互评，各自平均分分别为 5 与 3
+  When  执行 report
+  Then  李四综合得分为 4，排名第一
+
+Scenario: 暂无评价者
+  Given 张三尚未收到任何互评
+  When  执行 report
+  Then  张三显示「暂无评价」，排名记为「-」
+```
+
+### 3.4 结果看板
+
+```gherkin
+Scenario: 生成看板
+  Given 已有成员与互评数据
+  When  执行 report
+  Then  生成 report.html，包含排名表与统计信息
+  And   成员姓名中的 HTML 标签被转义，不会被注入执行
+```
+
+---
+
+## 四、快速开始
 
 要求：Node.js ≥ 18。
 
@@ -46,7 +109,7 @@ npm run test:coverage
 
 ---
 
-## 四、命令行使用说明（CLI）
+## 五、命令行使用说明（CLI）
 
 系统以命令行工具形式运行：数据保存在 `data/group.json`，结果看板输出到 `report.html`。
 
@@ -79,7 +142,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 五、目录结构
+## 六、目录结构
 
 ```
 .
@@ -110,7 +173,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 六、开发流程（人机协作闭环）
+## 七、开发流程（人机协作闭环）
 
 ```
 GitHub Issue（含验收标准）
@@ -127,7 +190,7 @@ GitHub Issue（含验收标准）
 
 ---
 
-## 七、质量门禁
+## 八、质量门禁
 
 | 检查 | 命令 | 触发时机 |
 | --- | --- | --- |
