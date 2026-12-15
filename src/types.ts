@@ -24,6 +24,8 @@ export interface Review {
   reviewerId: string;
   revieweeId: string;
   scores: ReviewScore;
+  /** 评语（可选，量表要求评语必填时由上层校验） */
+  comment?: string;
 }
 
 /** 组内角色：组长 / 记录员 / 汇报人 / 资料员 / 普通成员 */
