@@ -1,0 +1,17 @@
+# 依赖
+node_modules/
+# 构建产物
+dist/
+# 测试覆盖率
+coverage/
+# 环境变量
+.env
+.env.local
+# 日志
+*.log
+npm-debug.log*
+# 操作系统
+.DS_Store
+Thumbs.db
+# 课程原始作业文档（不纳入公开仓库）
+assignment.docx
