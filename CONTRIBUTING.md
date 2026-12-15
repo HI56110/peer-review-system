@@ -9,12 +9,12 @@ main（受保护，始终可发布）
   └── feat/<issue-id>-<short-desc>   功能分支
   └── fix/<issue-id>-<short-desc>    修复分支
         │
-        └── git push → 发起 PR → CI 通过 + Review 通过 → Squash 合并回 main
+        └── git push → 发起 PR → CI 通过 + Review 通过 → Merge commit 合并回 main
 ```
 
 - `main` 分支受保护：**禁止直接 push**，必须通过 PR 合入，且 CI 必须为绿。
 - 分支命名：`feat/12-peer-score`、`fix/18-self-review`。
-- 合并方式：Squash merge，保持主干历史为一条条清晰的功能提交。
+- 合并方式：Merge commit（保留特性分支上的细粒度提交历史），便于追溯每一步开发。
 
 ## 提交规范（Conventional Commits）
 

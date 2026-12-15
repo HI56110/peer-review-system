@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小组作业协作与互评系统</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">互</span>
+    <div>
+      <h1>小组作业协作与互评系统</h1>
+      <p>组队 → 任务看板 → 阶段交付 → 量表互评 → 自评对照 → 过程报告</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-ghost" data-action="reset-demo">重置演示数据</button>
+    <button class="btn btn-primary" data-action="export-report">导出报告</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="overview">总览</button>
+  <button class="tab" data-tab="team">组队与角色</button>
+  <button class="tab" data-tab="board">任务看板</button>
+  <button class="tab" data-tab="milestones">阶段交付</button>
+  <button class="tab" data-tab="review">互评</button>
+  <button class="tab" data-tab="self">自评对照</button>
+  <button class="tab" data-tab="report">过程报告</button>
+</nav>
+
+<main>
+  <section class="panel active" data-panel="overview">
+    <div class="stat-grid" id="stats"></div>
+    <div class="grid-2">
+      <div class="card"><h2>贡献度排名</h2><div id="ranking"></div></div>
+      <div class="card"><h2>得分分布</h2><div id="bar-chart"></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h2>自评 vs 互评（维度均值）</h2><div id="radar-chart"></div></div>
+      <div class="card"><h2>异常互评提示</h2><div id="anomalies"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="team">
+    <div class="card">
+      <h2>组队规则与角色分配</h2>
+      <p class="hint">人数上限、组队截止时间由规则校验；角色决定权限，同一角色仅一人担任。</p>
+      <div id="team-panel"></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="board">
+    <div class="card">
+      <h2>任务看板（含前置依赖）</h2>
+      <p class="hint">前置任务未完成时，下游任务置灰且无法开始，依赖环会被拒绝。</p>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="milestones">
+    <div class="card">
+      <h2>分阶段交付与迟交扣分</h2>
+      <div id="milestones"></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="review">
+    <div class="card"><h2>按量表互评</h2><div id="review-panel"></div></div>
+  </section>
+
+  <section class="panel" data-panel="self">
+    <div class="card"><h2>自评（可匿名）与对照</h2><div id="self-panel"></div></div>
+  </section>
+
+  <section class="panel" data-panel="report">
+    <div class="card">
+      <h2>过程报告预览</h2>
+      <p class="hint">报告由 src/report.ts 生成，含排名表、内联 SVG 柱状图与自评对照，可导出为独立 HTML。</p>
+      <button class="btn btn-primary" data-action="refresh-report">刷新预览</button>
+      <iframe id="report-frame" title="过程报告预览"></iframe>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script type="module" src="./build/web/main.js"></script>
+</body>
+</html>
