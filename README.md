@@ -7,7 +7,29 @@
 
 ---
 
-## 一、需求契约（Given-When-Then）
+## 一、工作流架构图
+
+![AI 原生软件工程工作流](./workflow_diagram.svg)
+
+---
+
+## 二、工具链清单
+
+| 能力 | 选型 | 说明 |
+| --- | --- | --- |
+| 需求与任务管理 | **GitHub Issues** | Issue 模板内置 Given-When-Then 验收标准 |
+| 开发环境 | **VS Code + Git + GitHub** | 必选基础环境 |
+| AI 编程助手 | **通义灵码** | 免费，VS Code 插件 |
+| 语言与运行时 | **TypeScript + Node.js** | `strict` 模式，禁止 `any` |
+| 测试框架 | **Jest + ts-jest** | 单元测试与覆盖率 |
+| 代码检查 | **ESLint 9（flat config）+ tsc** | 静态检查与类型校验 |
+| CI 流水线 | **GitHub Actions** | PR 触发：typecheck → lint → test → build |
+| 前端界面 | **原生 TypeScript + ES Module（零依赖）** | 独立 `tsconfig.web.json` 编译，浏览器直接运行 |
+| 全局 AI 规范 | [prompt_contract.md](./prompt_contract.md) | 约束 AI 的行为边界 |
+
+---
+
+## 三、需求契约（Given-When-Then）
 
 本项目采用**契约驱动**：每个功能在实现前先明确验收标准，单元测试与之一一对应。
 
@@ -28,7 +50,7 @@
 
 > 六个扩展模块以**纯函数库**形式实现（可直接被任何上层界面或未来的 Web 端复用），CLI 目前暴露成员、互评、报告三条主链路。
 
-### 1.1 成员管理
+### 3.1 成员管理
 
 ```gherkin
 Scenario: 添加合法成员
@@ -42,7 +64,7 @@ Scenario: 拒绝重复姓名
   Then  返回「成员姓名重复」错误，且不写入数据
 ```
 
-### 1.2 提交互评
+### 3.2 提交互评
 
 ```gherkin
 Scenario: 正常提交互评
@@ -61,7 +83,7 @@ Scenario: 分值越界
   Then  返回「分数必须为 1-5」错误
 ```
 
-### 1.3 综合得分与排名
+### 3.3 综合得分与排名
 
 ```gherkin
 Scenario: 计算综合得分
@@ -75,7 +97,7 @@ Scenario: 暂无评价者
   Then  张三显示「暂无评价」，排名记为「-」
 ```
 
-### 1.4 结果看板
+### 3.4 结果看板
 
 ```gherkin
 Scenario: 生成看板
@@ -85,7 +107,7 @@ Scenario: 生成看板
   And   成员姓名中的 HTML 标签被转义，不会被注入执行
 ```
 
-### 1.5 组队与角色权限
+### 3.5 组队与角色权限
 
 ```gherkin
 Scenario: 人数越界拒绝建组
@@ -109,7 +131,7 @@ Scenario: 最小权限
   Then  返回 PermissionError
 ```
 
-### 1.6 任务依赖看板
+### 3.6 任务依赖看板
 
 ```gherkin
 Scenario: 前置任务未完成不能开工
@@ -128,7 +150,7 @@ Scenario: 依赖成环被拒绝
   Then  返回「任务依赖存在循环」错误
 ```
 
-### 1.7 分阶段交付与迟交扣分
+### 3.7 分阶段交付与迟交扣分
 
 ```gherkin
 Scenario: 按时提交不扣分
@@ -147,7 +169,7 @@ Scenario: 重复提交同一节点
   Then  返回「已提交过」错误
 ```
 
-### 1.8 自定义互评量表
+### 3.8 自定义互评量表
 
 ```gherkin
 Scenario: 权重必须合计 100
@@ -166,7 +188,7 @@ Scenario: 评语必填
   Then  返回「要求填写评语」错误
 ```
 
-### 1.9 互评防刷与自评对照
+### 3.9 互评防刷与自评对照
 
 ```gherkin
 Scenario: 全部满分被标记
@@ -185,7 +207,7 @@ Scenario: 自评与互评对照
   Then  差值为 +1，且自评默认匿名展示
 ```
 
-### 1.10 可视化报告
+### 3.10 可视化报告
 
 ```gherkin
 Scenario: 得分柱状图
@@ -203,7 +225,7 @@ Scenario: 自评对照表
 
 ---
 
-## 二、快速开始
+## 四、快速开始
 
 要求：Node.js ≥ 18。
 
@@ -220,7 +242,7 @@ npm run web          # 编译并启动 Web 界面（http://localhost:5173）
 
 ---
 
-## 三、命令行使用说明（CLI）
+## 五、命令行使用说明（CLI）
 
 系统以命令行工具形式运行：数据保存在 `data/group.json`，结果看板输出到 `report.html`。
 
@@ -253,7 +275,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 四、Web 界面（可交互演示）
+## 六、Web 界面（可交互演示）
 
 命令行之外，系统还提供一套**零依赖的浏览器界面**：`npm run web` 会先用 `tsconfig.web.json` 把 `web/` 编译为 ES Module，再由 `scripts/serve.js`（Node 原生 `http`）托管到 `http://localhost:5173`。
 
@@ -273,7 +295,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 五、目录结构
+## 七、目录结构
 
 ```
 .
@@ -309,6 +331,8 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 ├── .vscode/              # 推荐插件与编辑器设置
 ├── prompt_contract.md    # 全局 AI 协作规范
 ├── CONTRIBUTING.md       # 分支策略与提交规范
+├── docs/                 # 文档（反思报告等）
+├── workflow_diagram.svg  # 工作流架构图
 ├── jest.config.js
 ├── eslint.config.js
 ├── tsconfig.json
@@ -318,7 +342,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 六、开发流程（人机协作闭环）
+## 八、开发流程（人机协作闭环）
 
 ```
 GitHub Issue（含验收标准）
@@ -335,7 +359,7 @@ GitHub Issue（含验收标准）
 
 ---
 
-## 七、质量门禁
+## 九、质量门禁
 
 | 检查 | 命令 | 触发时机 |
 | --- | --- | --- |
@@ -344,4 +368,5 @@ GitHub Issue（含验收标准）
 | 单元测试 | `npm test` | 每次 push / PR |
 | Web 构建 | `npm run build:web` | 每次 push / PR |
 | CI 状态 | GitHub Actions | PR 合并前必须为绿 |
+
 
