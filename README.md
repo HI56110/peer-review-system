@@ -1,7 +1,7 @@
 # 小组作业协作与互评系统
 
 > 现代软件技术课程大作业 · **AI 原生软件工程工作流实践**
-> 一套基于 **VS Code + Git + GitHub + 通义灵码 + Jest + GitHub Actions** 的 AI 原生开发工作流落地项目。
+> 一套基于 **VS Code + Git + GitHub + Trae + Jest + GitHub Actions** 的 AI 原生开发工作流落地项目。
 
 本项目在一套打通的工具链上完成了一个微型命令行工具：**小组作业协作与互评系统**。它支持成员管理、组内互评、综合得分排名与 HTML 结果看板生成，并在此基础上扩展了**组队规则与角色权限、任务依赖看板、分阶段交付与迟交扣分、自定义互评量表、互评防刷检测、自评对照与可视化报告**六个模块，全部核心逻辑均有单元测试覆盖，并由 GitHub Actions 持续集成守护。
 
@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | 需求与任务管理 | **GitHub Issues** | Issue 模板内置 Given-When-Then 验收标准 |
 | 开发环境 | **VS Code + Git + GitHub** | 必选基础环境 |
-| AI 编程助手 | **通义灵码** | 免费，VS Code 插件 |
+| AI 编程助手 | **Trae** | AI 原生 IDE，内置 AI 编程助手 |
 | 语言与运行时 | **TypeScript + Node.js** | `strict` 模式，禁止 `any` |
 | 测试框架 | **Jest + ts-jest** | 单元测试与覆盖率 |
 | 代码检查 | **ESLint 9（flat config）+ tsc** | 静态检查与类型校验 |
@@ -349,7 +349,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 ```
 GitHub Issue（含验收标准）
    → 切特性分支 feat/<id>-<desc>
-   → VS Code + 通义灵码（以 prompt_contract.md 为上下文）生成代码与测试
+   → Trae（以 prompt_contract.md 为上下文）生成代码与测试
    → 本地 typecheck / lint / test 通过
    → Conventional Commits 提交并 push
    → 发起 PR（填写 AI 贡献比例）
