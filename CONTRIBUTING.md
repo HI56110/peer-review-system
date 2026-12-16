@@ -45,7 +45,7 @@ ci: 在 PR 时运行 typecheck + lint + test
 
 1. 在 GitHub Issues 用「功能需求」模板登记需求（含 Given-When-Then）。
 2. 从 `main` 切出特性分支：`git checkout -b feat/<issue-id>-<desc>`。
-3. 在 VS Code 中向通义灵码提供 `prompt_contract.md` 作为上下文，生成代码与测试。
+3. 在 Trae 中向 AI 编程助手提供 `prompt_contract.md` 作为上下文，生成代码与测试。
 4. 本地自测：`npm run typecheck && npm run lint && npm test`。
 5. 提交（Conventional Commits）并 push，发起 PR（填写 AI 贡献比例）。
 6. CI 通过 + 人工 Review 通过后合并回 `main`。
