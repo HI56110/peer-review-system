@@ -25,20 +25,20 @@
 
 ## 2. 系统架构
 
-### 2.1 分层架构图
+## 2.1 分层架构图
 
 ```mermaid
 flowchart TD
     U["用户"]
 
     subgraph P["表现层"]
-        CLI["src/cli.ts<br/>命令行入口<br/>4 个命令"]
+        CLI["src/cli.ts<br/>命令行入口 · 4 个命令"]
         WEBM["web/main.ts<br/>DOM 事件绑定"]
         WEBR["web/render.ts<br/>纯函数渲染<br/>返回 HTML 字符串"]
         WEBS["web/state.ts<br/>应用状态与迁移<br/>localStorage 持久化"]
     end
 
-    subgraph D["领域层（纯函数，无副作用）"]
+    subgraph D["领域层｜纯函数，无副作用"]
         MEM["member.ts"]
         PR["peerReview.ts / groupReview.ts"]
         SC["score.ts"]
@@ -52,7 +52,7 @@ flowchart TD
     end
 
     subgraph C["契约层"]
-        T["types.ts<br/>数据契约（唯一事实来源）"]
+        T["types.ts<br/>数据契约 · 唯一事实来源"]
     end
 
     subgraph I["基础设施与运行环境"]
@@ -63,15 +63,18 @@ flowchart TD
 
     U --> CLI
     U --> WEBM
+
     CLI --> D
     CLI --> ST
+
     WEBM --> WEBS
     WEBM --> WEBR
+    WEBM --> SV
+    WEBM --> HOST
+
     WEBR --> D
     WEBS --> D
     D --> T
-    WEBM --> SV
-    WEBM --> HOST
 ```
 
 ### 2.2 分层职责
@@ -102,8 +105,8 @@ web/build/**  +  web/index.html  +  web/styles.css
 
 | 项 | 说明 |
 | --- | --- |
-| 站点根目录 | `web/`（不是 `web/build/`，因为 `index.html` 内部引用 `./build/web/main.js`） |
-| 构建产物 | `web/build/` 已被 `.gitignore` 忽略，部署前必须执行 `npm run build:web` |
+| 站点根目录 | `web/` |
+| 构建产物 | `web/build/` 已被 `.gitignore` 忽略，部署前必须执行 `npm run build:web`；该命令在 `tsc` 之后会执行 `scripts/fix-esm-ext.mjs`，为相对模块说明符补全 `.js` 扩展名（浏览器加载 ES Module 时必须带扩展名，本地 `serve.js` 有无扩展名回退，因此问题只在静态托管暴露） |
 | 服务端 | 无。`scripts/serve.js` 仅用于本地开发，线上不部署 |
 | 数据存储 | 浏览器 `localStorage`，无共享后端 |
 | 资源引用 | 全部为相对路径，编译产物 import 均带 `.js` 扩展名，可直接静态托管 |
@@ -201,10 +204,8 @@ npm run cli -- review --reviewer m1 --reviewee m2 --contribution 5 ...
 | --- | --- | --- | --- |
 | D-01 | 领域层全部实现为纯函数、返回新对象 | 面向对象 + 可变实体 | 纯函数便于断言输入输出，测试无需构造复杂对象；也降低 AI 修改时引入隐式状态的风险 |
 | D-02 | 数据契约集中在单一 `types.ts` | 每个模块自带类型 | 单一契约让 AI 与测试引用同一份定义，是抑制「跨模块幻觉」的关键手段（案例见 [reflection.md](./reflection.md) 第二章） |
-| D-03 | Web 端零依赖，用原生 ES Module + Node `http` | React / Vite + 前端框架 | 【待你补充】 |
-| D-04 | CLI 与 Web 共用领域层，表现层各自独立 | 只做 Web，或只做 CLI | 领域层一次实现即可同时获得命令行与可交互演示，评审时可现场操作 |
-| D-05 | 用异常类表达业务规则违反 | 统一返回 `{ ok, error }` 结果对象 | 【待你补充】 |
-| D-06 | 异常互评只标记、不自动改分 | 直接按异常分数折算惩罚 | 自动改分难以解释且易误伤；标记后由教师复核更符合真实评分场景 |
+| D-03 |  CLI 与 Web 共用领域层，表现层各自独立 | 只做 Web，或只做 CLI | 领域层一次实现即可同时获得命令行与可交互演示，评审时可现场操作 |
+| D-05 | 异常互评只标记、不自动改分 | 直接按异常分数折算惩罚 | 自动改分难以解释且易误伤；标记后由教师复核更符合真实评分场景 |
 | D-07 | 采用纯静态部署，不引入后端与共享存储 | 增加极简 Node 服务端，让所有访问者共享同一份数据 | 静态部署零运维、零成本，且领域层与表现层已完全解耦，无需改动即可上线；代价是数据不共享，因此内置了完整演示数据，保证首次打开即可看到有数据的界面 |
 
 ---
@@ -241,12 +242,4 @@ docs/           规格、设计、测试、验收、AI 协作与审查记录
 | `npm run web` | 编译后启动静态服务器（`http://localhost:5173`） |
 | `npm run cli -- <命令>` | 执行命令行功能 |
 
----
 
-## 8. 待补充事项
-
-| 编号 | 内容 |
-| --- | --- |
-| T-01 | 【待你补充】D-03 选择零依赖原生实现而非前端框架的真实理由（如「不想为一个演示界面引入构建链」「希望评审时直接看源码」） |
-| T-02 | 【待你补充】D-05 选择异常而非结果对象的理由，以及如果重做一次是否会改变 |
-| T-03 | 【待你补充】原型/界面设计说明：七个页签的信息层级是怎么定的 |

@@ -151,14 +151,20 @@ Snapshots:   0 total
 | 部署方式 | 静态托管，无服务端进程 |
 | 站点根目录 | `web/`（含 `index.html`、`styles.css`、`build/`） |
 | 上传文件数 | 18 个 |
-| 上传体积 | 76.94 KB / 1 GB 上限 |
-| 发布状态 | 成功（终态） |
-| 部署 ID | `dep_6b2f932dbddf4ae5441d5eea` |
+| 上传体积 | 77.02 KB / 1 GB 上限 |
+| 发布状态 | 成功（终态），共发布 2 次 |
+| 首次部署 ID | `dep_6b2f932dbddf4ae5441d5eea`（产物缺少 ESM 扩展名，模块链失效） |
+| 修复后部署 ID | `dep_6b2fa6f4e9e796a813a74e1f` |
 | 可见性 | 所有人可见 |
 | 线上地址 | <https://37s37qtdifl2rsyv1aw.traesite.cn> |
 
-说明：本次发布只验证了「构建产物可被平台接收并发布成功」，**功能层面的线上验收需人工执行**，
-记录见 [acceptance.md](./acceptance.md) 的 A-18、A-19。
+**部署后发现的缺陷**：首次发布后页面只有样式与骨架、数据面板空白。原因是 `tsc` 产出的 ES Module
+保留了无扩展名的相对引用（`from './render'`），浏览器解析时 404，本地 `scripts/serve.js`
+有无扩展名回退所以未暴露。修复方式是在 `build:web` 中追加 `scripts/fix-esm-ext.mjs`
+自动补全 `.js` 扩展名，重新构建后二次发布验证通过。
+
+说明：本次发布验证了「构建产物可被平台接收、模块链在线上可正常加载」，
+**功能层面的线上人工验收仍需执行**，记录见 [acceptance.md](./acceptance.md) 的 A-18、A-19。
 
 ---
 
