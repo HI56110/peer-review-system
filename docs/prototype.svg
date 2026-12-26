@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <style>
+      .frame { fill: #ffffff; stroke: #444; stroke-width: 1.5; }
+      .panel { fill: #f6f7f9; stroke: #9aa4b2; stroke-width: 1; }
+      .block { fill: #e8eaee; stroke: #9aa4b2; stroke-width: 1; }
+      .tab-on { fill: #2b6cb0; }
+      .tab { fill: #eceff3; stroke: #b6bec9; stroke-width: 1; }
+      .t { font-size: 13px; fill: #24303f; }
+      .ts { font-size: 11px; fill: #5a6672; }
+      .tw { font-size: 13px; fill: #ffffff; }
+      .h { font-size: 16px; fill: #1a2430; font-weight: bold; }
+      .cap { font-size: 12px; fill: #6b7785; }
+      .bar { fill: #2b6cb0; }
+      .line { stroke: #9aa4b2; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="880" fill="#fbfbfc"/>
+  <text class="h" x="40" y="42">小组作业协作与互评系统 · 低保真原型（线框图）</text>
+  <text class="cap" x="40" y="64">说明：按现有实现的七个页签反推整理，仅表达布局与信息层级，不代表最终视觉样式。</text>
+
+  <!-- 主框架：总览 -->
+  <rect class="frame" x="40" y="84" width="1120" height="330" rx="6"/>
+  <text class="cap" x="56" y="106">浏览器窗口 · 1100 × 760</text>
+
+  <!-- 顶部页签 -->
+  <rect class="tab-on" x="56" y="116" width="88" height="26" rx="4"/>
+  <text class="tw" x="72" y="134">总览</text>
+  <rect class="tab" x="150" y="116" width="104" height="26" rx="4"/>
+  <text class="t" x="162" y="134">组队与角色</text>
+  <rect class="tab" x="260" y="116" width="88" height="26" rx="4"/>
+  <text class="t" x="272" y="134">任务看板</text>
+  <rect class="tab" x="354" y="116" width="88" height="26" rx="4"/>
+  <text class="t" x="366" y="134">阶段交付</text>
+  <rect class="tab" x="448" y="116" width="60" height="26" rx="4"/>
+  <text class="t" x="460" y="134">互评</text>
+  <rect class="tab" x="514" y="116" width="88" height="26" rx="4"/>
+  <text class="t" x="526" y="134">自评对照</text>
+  <rect class="tab" x="608" y="116" width="88" height="26" rx="4"/>
+  <text class="t" x="620" y="134">过程报告</text>
+  <rect class="tab" x="1010" y="116" width="80" height="26" rx="4"/>
+  <text class="t" x="1022" y="134">重置数据</text>
+
+  <!-- 统计卡片 -->
+  <rect class="panel" x="56" y="156" width="148" height="64" rx="4"/>
+  <text class="ts" x="68" y="176">小组成员</text>
+  <text class="h" x="68" y="202">4 人</text>
+  <rect class="panel" x="216" y="156" width="148" height="64" rx="4"/>
+  <text class="ts" x="228" y="176">任务进度</text>
+  <text class="h" x="228" y="202">2 / 7</text>
+  <rect class="panel" x="376" y="156" width="148" height="64" rx="4"/>
+  <text class="ts" x="388" y="176">完成率</text>
+  <text class="h" x="388" y="202">29%</text>
+  <rect class="panel" x="536" y="156" width="148" height="64" rx="4"/>
+  <text class="ts" x="548" y="176">互评完成率</text>
+  <text class="h" x="548" y="202">83%</text>
+
+  <!-- 排名表 -->
+  <rect class="panel" x="700" y="156" width="336" height="230" rx="4"/>
+  <text class="t" x="716" y="178">贡献度排名</text>
+  <line class="line" x1="716" y1="188" x2="1020" y2="188"/>
+  <text class="ts" x="716" y="208">#1  成员 A</text>
+  <text class="ts" x="980" y="208">4.83</text>
+  <line class="line" x1="716" y1="218" x2="1020" y2="218"/>
+  <text class="ts" x="716" y="238">#2  成员 B</text>
+  <text class="ts" x="980" y="238">4.50</text>
+  <line class="line" x1="716" y1="248" x2="1020" y2="248"/>
+  <text class="ts" x="716" y="268">#3  成员 C</text>
+  <text class="ts" x="980" y="268">4.17</text>
+  <line class="line" x1="716" y1="278" x2="1020" y2="278"/>
+  <text class="ts" x="716" y="298">#-  成员 D（暂无评价）</text>
+  <line class="line" x1="716" y1="308" x2="1020" y2="308"/>
+
+  <!-- 柱状图 -->
+  <rect class="panel" x="56" y="236" width="300" height="150" rx="4"/>
+  <text class="t" x="70" y="258">得分柱状图</text>
+  <line class="line" x1="78" y1="366" x2="340" y2="366"/>
+  <rect class="bar" x="96" y="300" width="30" height="66"/>
+  <rect class="bar" x="160" y="316" width="30" height="50"/>
+  <rect class="bar" x="224" y="330" width="30" height="36"/>
+  <rect class="block" x="288" y="344" width="30" height="22"/>
+  <text class="ts" x="100" y="380">A</text>
+  <text class="ts" x="164" y="380">B</text>
+  <text class="ts" x="228" y="380">C</text>
+  <text class="ts" x="292" y="380">D</text>
+
+  <!-- 雷达图 -->
+  <rect class="panel" x="372" y="236" width="300" height="150" rx="4"/>
+  <text class="t" x="386" y="258">自评 / 互评雷达</text>
+  <polygon points="432,352 480,300 528,352 480,364" fill="none" stroke="#9aa4b2" stroke-width="1"/>
+  <polygon points="456,332 480,312 504,332 480,344" fill="none" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text class="ts" x="470" y="296">贡献</text>
+  <text class="ts" x="536" y="356">协作</text>
+  <text class="ts" x="462" y="378">质量</text>
+
+  <!-- 异常提示条 -->
+  <rect class="panel" x="700" y="396" width="336" height="0" rx="4"/>
+
+  <!-- 小图 1：组队与角色 -->
+  <rect class="frame" x="40" y="440" width="356" height="196" rx="6"/>
+  <text class="t" x="56" y="464">① 组队与角色</text>
+  <text class="ts" x="56" y="486">人数 6/6 · 下限 2 人 · 截止 2026-12-20</text>
+  <rect class="panel" x="56" y="496" width="150" height="26" rx="4"/>
+  <text class="ts" x="64" y="514">输入成员姓名</text>
+  <rect class="panel" x="214" y="496" width="70" height="26" rx="4"/>
+  <text class="ts" x="228" y="514">添加成员</text>
+  <rect class="panel" x="56" y="532" width="324" height="24" rx="3"/>
+  <text class="ts" x="64" y="548">成员</text>
+  <text class="ts" x="220" y="548">角色 ▾</text>
+  <rect class="panel" x="56" y="560" width="324" height="24" rx="3"/>
+  <text class="ts" x="64" y="576">成员 m1</text>
+  <text class="ts" x="220" y="576">组长 ▾</text>
+  <rect class="panel" x="56" y="588" width="324" height="24" rx="3"/>
+  <text class="ts" x="64" y="604">成员 m2</text>
+  <text class="ts" x="220" y="604">普通成员 ▾</text>
+  <text class="ts" x="56" y="626">上限提示：小组人数已达上限 6 人（A-06 修复）</text>
+
+  <!-- 小图 2：任务看板 -->
+  <rect class="frame" x="412" y="440" width="356" height="196" rx="6"/>
+  <text class="t" x="428" y="464">② 任务看板（三列 + 依赖）</text>
+  <rect class="panel" x="428" y="476" width="104" height="140" rx="4"/>
+  <text class="ts" x="436" y="494">待开始</text>
+  <rect class="block" x="436" y="504" width="88" height="34" rx="3"/>
+  <rect class="block" x="436" y="546" width="88" height="34" rx="3"/>
+  <text class="ts" x="440" y="592">前置未完成</text>
+  <text class="ts" x="440" y="606">按钮禁用</text>
+  <rect class="panel" x="540" y="476" width="104" height="140" rx="4"/>
+  <text class="ts" x="548" y="494">进行中</text>
+  <rect class="block" x="548" y="504" width="88" height="34" rx="3"/>
+  <rect class="panel" x="652" y="476" width="100" height="140" rx="4"/>
+  <text class="ts" x="660" y="494">已完成</text>
+  <rect class="block" x="660" y="504" width="84" height="34" rx="3"/>
+
+  <!-- 小图 3：阶段交付 -->
+  <rect class="frame" x="784" y="440" width="376" height="196" rx="6"/>
+  <text class="t" x="800" y="464">③ 阶段交付（成员 × 节点矩阵）</text>
+  <rect class="panel" x="800" y="476" width="344" height="24" rx="3"/>
+  <text class="ts" x="808" y="492">成员</text>
+  <text class="ts" x="890" y="492">需求</text>
+  <text class="ts" x="966" y="492">设计</text>
+  <text class="ts" x="1042" y="492">实现</text>
+  <rect class="panel" x="800" y="504" width="344" height="24" rx="3"/>
+  <text class="ts" x="808" y="520">m1</text>
+  <text class="ts" x="890" y="520">已提交</text>
+  <text class="ts" x="966" y="520">迟交 2 天</text>
+  <text class="ts" x="1042" y="520">未提交</text>
+  <rect class="panel" x="800" y="532" width="344" height="24" rx="3"/>
+  <text class="ts" x="808" y="548">m2</text>
+  <text class="ts" x="890" y="548">已提交</text>
+  <text class="ts" x="966" y="548">已提交</text>
+  <text class="ts" x="1042" y="548">已提交</text>
+  <rect class="panel" x="800" y="564" width="344" height="24" rx="3"/>
+  <text class="ts" x="808" y="580">m3</text>
+  <text class="ts" x="890" y="580">已提交</text>
+  <text class="ts" x="966" y="580">已提交</text>
+  <text class="ts" x="1042" y="580">迟交 1 天</text>
+  <text class="ts" x="800" y="612">扣分规则：迟交按天扣分，得分不低于 0</text>
+
+  <!-- 小图 4：互评 -->
+  <rect class="frame" x="40" y="656" width="356" height="196" rx="6"/>
+  <text class="t" x="56" y="680">④ 互评（量表 + 评语）</text>
+  <text class="ts" x="56" y="702">被评人：成员 B ▾</text>
+  <text class="ts" x="56" y="724">贡献度</text>
+  <line class="line" x1="120" y1="720" x2="330" y2="720"/>
+  <circle cx="248" cy="720" r="6" fill="#2b6cb0"/>
+  <text class="ts" x="56" y="748">协作度</text>
+  <line class="line" x1="120" y1="744" x2="330" y2="744"/>
+  <circle cx="200" cy="744" r="6" fill="#2b6cb0"/>
+  <text class="ts" x="56" y="772">完成质量</text>
+  <line class="line" x1="120" y1="768" x2="330" y2="768"/>
+  <circle cx="290" cy="768" r="6" fill="#2b6cb0"/>
+  <text class="ts" x="56" y="798">加权总分：4.6（实时）</text>
+  <rect class="panel" x="56" y="808" width="240" height="26" rx="4"/>
+  <text class="ts" x="64" y="826">评语（必填）</text>
+  <rect class="panel" x="304" y="808" width="76" height="26" rx="4"/>
+  <text class="ts" x="318" y="826">提交</text>
+
+  <!-- 小图 5：自评对照 -->
+  <rect class="frame" x="412" y="656" width="356" height="196" rx="6"/>
+  <text class="t" x="428" y="680">⑤ 自评对照（差值表）</text>
+  <rect class="panel" x="428" y="692" width="324" height="24" rx="3"/>
+  <text class="ts" x="436" y="708">维度</text>
+  <text class="ts" x="540" y="708">自评</text>
+  <text class="ts" x="614" y="708">互评</text>
+  <text class="ts" x="690" y="708">差值</text>
+  <rect class="panel" x="428" y="720" width="324" height="24" rx="3"/>
+  <text class="ts" x="436" y="736">贡献度</text>
+  <text class="ts" x="540" y="736">5</text>
+  <text class="ts" x="614" y="736">4.5</text>
+  <text class="ts" x="690" y="736">+0.5</text>
+  <rect class="panel" x="428" y="748" width="324" height="24" rx="3"/>
+  <text class="ts" x="436" y="764">协作度</text>
+  <text class="ts" x="540" y="764">4</text>
+  <text class="ts" x="614" y="764">4.0</text>
+  <text class="ts" x="690" y="764">0</text>
+  <rect class="panel" x="428" y="784" width="324" height="24" rx="3"/>
+  <text class="ts" x="436" y="800">质量</text>
+  <text class="ts" x="540" y="800">5</text>
+  <text class="ts" x="614" y="800">4.2</text>
+  <text class="ts" x="690" y="800">+0.8</text>
+  <text class="ts" x="428" y="834">自评可匿名提交</text>
+
+  <!-- 小图 6：过程报告 -->
+  <rect class="frame" x="784" y="656" width="376" height="196" rx="6"/>
+  <text class="t" x="800" y="680">⑥ 过程报告（预览 + 导出）</text>
+  <rect class="panel" x="800" y="692" width="344" height="112" rx="4"/>
+  <text class="ts" x="812" y="712">iframe 内联预览：排名表 / 柱状图 / 雷达图</text>
+  <line class="line" x1="812" y1="722" x2="1132" y2="722"/>
+  <rect class="block" x="812" y="730" width="150" height="62" rx="3"/>
+  <rect class="block" x="976" y="730" width="156" height="62" rx="3"/>
+  <rect class="panel" x="800" y="816" width="120" height="26" rx="4"/>
+  <text class="ts" x="812" y="834">导出 HTML</text>
+  <text class="ts" x="936" y="834">独立文件，可直接打开</text>
+
+  <text class="cap" x="40" y="872">生成的报告为单文件 HTML，可离线打开；界面状态保存在浏览器 localStorage。</text>
+</svg>

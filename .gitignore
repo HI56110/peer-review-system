@@ -21,3 +21,5 @@ data/
 report.html
 # 编辑器生成的共享资源副本
 .trae-html-share-packages/
+# 汇报材料（含第三方运行时脚本，不纳入版本管理与静态检查）
+midterm-deck/
