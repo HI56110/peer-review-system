@@ -3,7 +3,7 @@ import { addMember } from '../src/member';
 import { submitMilestone } from '../src/milestone';
 import { assignRole } from '../src/permission';
 import { submitSelfReview } from '../src/selfReview';
-import { DEFAULT_TEAM_CONFIG } from '../src/team';
+import { assertCanAddMember, DEFAULT_TEAM_CONFIG } from '../src/team';
 import { addTask, updateTaskStatus } from '../src/task';
 import {
   Member,
@@ -174,6 +174,7 @@ function nextId(prefix: string, ids: string[]): string {
 
 /** 新增成员（校验规则复用 member.ts，重复姓名会抛错） */
 export function withMember(state: AppState, name: string): AppState {
+  assertCanAddMember(state.members.length, state.teamConfig);
   const id = nextId('m', state.members.map((member) => member.id));
   return { ...state, members: addMember(state.members, { id, name }) };
 }

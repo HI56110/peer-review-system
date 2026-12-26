@@ -297,7 +297,46 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 七、目录结构
+## 七、部署与线上访问
+
+### 7.1 线上演示地址
+
+| 项 | 值 |
+| --- | --- |
+| 访问地址 | <https://37s37qtdifl2rsyv1aw.traesite.cn> |
+| 可见性 | 所有人可见 |
+| 部署方式 | 静态托管，无服务端进程 |
+| 站点根目录 | `web/` |
+| 首次发布时间 | 2026-12-26 |
+
+### 7.2 重新部署步骤
+
+```bash
+npm ci              # 安装依赖
+npm run build:web   # 编译 web/ 与 src/ 到 web/build/
+# 然后把下列内容作为站点根目录上传：
+#   web/index.html
+#   web/styles.css
+#   web/build/
+```
+
+注意事项：
+
+- `web/build/` 已写入 `.gitignore`，托管平台必须**自行执行构建命令**，只上传仓库文件会缺少编译产物；
+- 站点根目录必须是 `web/`，不能是 `web/build/`，因为 `index.html` 内部引用 `./build/web/main.js`；
+- 部署不需要环境变量、不需要服务端进程、不需要数据库。
+
+### 7.3 已知限制
+
+| 限制 | 说明 |
+| --- | --- |
+| 数据不共享 | 数据保存在访问者浏览器的 `localStorage`（键 `peer-review-web:v1`），不同访问者互相独立；首次打开会加载内置演示数据，右上角可一键重置 |
+| 无账号体系 | 任何人获得链接即可访问，请勿在演示数据中录入真实个人信息 |
+| 无服务端 | 不支持多人实时协同与消息通知，也不承担数据备份职责 |
+
+---
+
+## 八、目录结构
 
 ```
 .
@@ -344,7 +383,7 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 
 ---
 
-## 八、开发流程（人机协作闭环）
+## 九、开发流程（人机协作闭环）
 
 ```
 GitHub Issue（含验收标准）
@@ -361,7 +400,7 @@ GitHub Issue（含验收标准）
 
 ---
 
-## 九、质量门禁
+## 十、质量门禁
 
 | 检查 | 命令 | 触发时机 |
 | --- | --- | --- |
@@ -370,5 +409,22 @@ GitHub Issue（含验收标准）
 | 单元测试 | `npm test` | 每次 push / PR |
 | Web 构建 | `npm run build:web` | 每次 push / PR |
 | CI 状态 | GitHub Actions | PR 合并前必须为绿 |
+
+---
+
+## 十一、过程性文件
+
+| 文件 | 内容 |
+| --- | --- |
+| [workflow_diagram.svg](./workflow_diagram.svg) | 工作流架构图 |
+| [prompt_contract.md](./prompt_contract.md) | AI 协作规范（全局 Prompt 契约） |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | 分支策略、提交规范与质量门禁 |
+| [docs/spec.md](./docs/spec.md) | 需求规格说明书与验收标准 |
+| [docs/design.md](./docs/design.md) | 软件设计文档与系统架构图 |
+| [docs/test-report.md](./docs/test-report.md) | 测试报告（用例、覆盖率、CI 记录） |
+| [docs/acceptance.md](./docs/acceptance.md) | 功能验收记录 |
+| [docs/ai-log.md](./docs/ai-log.md) | AI 协作关键提示词与交互记录 |
+| [docs/review-log.md](./docs/review-log.md) | 代码审查与缺陷闭环记录 |
+| [docs/reflection.md](./docs/reflection.md) | 实践总结与个人反思 |
 
 

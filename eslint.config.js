@@ -41,7 +41,7 @@ module.exports = tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.js'],
+    files: ['scripts/**/*.js', 'scripts/**/*.mjs'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
     },

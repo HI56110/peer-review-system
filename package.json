@@ -11,7 +11,7 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "cli": "ts-node src/cli.ts",
-    "build:web": "tsc -p tsconfig.web.json",
+    "build:web": "tsc -p tsconfig.web.json && node scripts/fix-esm-ext.mjs",
     "web": "npm run build:web && node scripts/serve.js"
   },
   "devDependencies": {
