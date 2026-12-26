@@ -371,4 +371,21 @@ GitHub Issue（含验收标准）
 | Web 构建 | `npm run build:web` | 每次 push / PR |
 | CI 状态 | GitHub Actions | PR 合并前必须为绿 |
 
+---
+
+## 十、过程性文件
+
+| 文件 | 内容 |
+| --- | --- |
+| [workflow_diagram.svg](./workflow_diagram.svg) | 工作流架构图 |
+| [prompt_contract.md](./prompt_contract.md) | AI 协作规范（全局 Prompt 契约） |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | 分支策略、提交规范与质量门禁 |
+| [docs/spec.md](./docs/spec.md) | 需求规格说明书与验收标准 |
+| [docs/design.md](./docs/design.md) | 软件设计文档与系统架构图 |
+| [docs/test-report.md](./docs/test-report.md) | 测试报告（用例、覆盖率、CI 记录） |
+| [docs/acceptance.md](./docs/acceptance.md) | 功能验收记录 |
+| [docs/ai-log.md](./docs/ai-log.md) | AI 协作关键提示词与交互记录 |
+| [docs/review-log.md](./docs/review-log.md) | 代码审查与缺陷闭环记录 |
+| [docs/reflection.md](./docs/reflection.md) | 实践总结与个人反思 |
+
 
