@@ -27,55 +27,19 @@
 
 ## 2.1 分层架构图
 
+![分层架构图](./architecture-layered.png)
+
+> 架构约束：领域层不得访问 DOM 与文件系统；契约层不含任何逻辑；表现层只做输入解析与结果渲染，
+> 不重复实现业务规则；基础设施层负责文件读写与站点托管。
+
 ```mermaid
-flowchart TD
-    U["用户"]
-
-    subgraph P["表现层"]
-        CLI["src/cli.ts<br/>命令行入口 · 4 个命令"]
-        WEBM["web/main.ts<br/>DOM 事件绑定"]
-        WEBR["web/render.ts<br/>纯函数渲染<br/>返回 HTML 字符串"]
-        WEBS["web/state.ts<br/>应用状态与迁移<br/>localStorage 持久化"]
-    end
-
-    subgraph D["领域层｜纯函数，无副作用"]
-        MEM["member.ts"]
-        PR["peerReview.ts / groupReview.ts"]
-        SC["score.ts"]
-        TM["team.ts / permission.ts"]
-        TK["task.ts"]
-        MS["milestone.ts"]
-        RB["rubric.ts"]
-        AN["anomaly.ts"]
-        SR["selfReview.ts"]
-        RP["report.ts"]
-    end
-
-    subgraph C["契约层"]
-        T["types.ts<br/>数据契约 · 唯一事实来源"]
-    end
-
-    subgraph I["基础设施与运行环境"]
-        ST["store.ts<br/>JSON 读写"]
-        SV["scripts/serve.js<br/>本地开发服务器"]
-        HOST["静态托管平台<br/>HTTPS 公网访问<br/>站点根目录 = web/"]
-    end
-
-    U --> CLI
-    U --> WEBM
-
-    CLI --> D
-    CLI --> ST
-
-    WEBM --> WEBS
-    WEBM --> WEBR
-    WEBM --> SV
-    WEBM --> HOST
-
-    WEBR --> D
-    WEBS --> D
-    D --> T
+flowchart LR
+    A["表现层"] --> B["领域层（纯函数）"]
+    B --> C["契约层 types.ts"]
+    A --> D["基础设施与运行环境"]
 ```
+
+> 上方流程图为可编辑的简化版本，完整分层关系以图片为准。
 
 ### 2.2 分层职责
 
