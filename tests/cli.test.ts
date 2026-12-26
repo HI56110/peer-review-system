@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { main } from '../src/cli';
 
 /**
- * CLI 冒烟测试：验证命令能跑通、能落盘、非法输入返回非 0。
+ * CLI 冒烟测试：验证命令能跑通、能落盘，非法输入抛出业务错误（由入口层的 try/catch 转为非 0 退出码）。
  * 每个用例切换到独立临时目录，避免污染仓库内的 data/ 与 report.html。
  */
 describe('CLI 冒烟测试', () => {
@@ -24,7 +24,6 @@ describe('CLI 冒烟测试', () => {
     process.chdir(originalCwd);
     rmSync(workDir, { recursive: true, force: true });
     jest.restoreAllMocks();
-    expect(logSpy).toBeDefined();
   });
 
   it('Given 空仓库，When 添加成员，Then 退出码为 0 且生成数据文件', () => {
