@@ -66,7 +66,7 @@ function printHelp(): void {
   );
 }
 
-function main(argv: string[]): number {
+export function main(argv: string[]): number {
   const [command, ...rest] = argv;
   const data = loadData(DATA_PATH);
 
