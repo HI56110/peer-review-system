@@ -138,7 +138,7 @@
 3. **编写交付文档**：AI 辅助生成安装说明、部署指南、用户操作手册和版本说明。
 4. **人工验收与正式交付**：在目标环境中实际安装和运行，验证功能，并检查交付文档是否完整、准确。
 
-> **本项目落点**：阶段一对应 `docs/spec.md` 与 Issue 模板；阶段二对应 `docs/design.md` 的架构图与接口；阶段三对应 `src/`、`web/`；阶段四对应 6 个功能分支与 10 个 PR；阶段五对应 `tests/`、`.github/workflows/ci.yml` 与 `docs/test-report.md`；阶段六对应 [第七节](#七部署与线上访问) 的线上地址与部署说明。
+> **本项目落点**：阶段一对应 `docs/spec.md` 与 Issue 模板；阶段二对应 `docs/design.md` 的架构图与接口；阶段三对应 `src/`、`web/`；阶段四对应 6 个分支与 9 个 PR；阶段五对应 `tests/`、`.github/workflows/ci.yml` 与 `docs/test-report.md`；阶段六对应 [第七节](#七部署与线上访问) 的线上地址与部署说明。
 
 ### 1.3 工具衔接与自动化分界
 
@@ -147,7 +147,7 @@
 | 1. 需求分析 | GitHub Issues、Trae | 人决定范围与优先级；AI 辅助查漏与改写 | `docs/spec.md`、`.github/ISSUE_TEMPLATE/` |
 | 2. 软件设计 | Trae、TypeScript、绘图工具 | 人定架构与取舍；AI 生成架构图与接口草稿 | `docs/design.md`、`src/types.ts` |
 | 3. 编码实现 | Trae、tsc、ESLint | AI 生成代码；人审契约、审实现、拒绝不合理改动 | `src/`、`web/`、[CONTRIBUTING.md](./CONTRIBUTING.md) |
-| 4. 版本管理 | Git、GitHub PR | 人审查并批准合并；AI 不推送、不合并 | 6 个分支（`feat/*`、`docs/*`）、7 个 PR、2 个 tag、`docs/review-log.md` |
+| 4. 版本管理 | Git、GitHub PR | 人审查并批准合并；AI 不推送、不合并 | 6 个分支（`feat/*`、`docs/*`）、9 个 PR、2 个 tag、`docs/review-log.md` |
 | 5. 软件测试 | Jest + ts-jest、浏览器 | 单元测试与覆盖率自动；功能验收人工执行 | `tests/`、`docs/test-report.md`、`docs/acceptance.md` |
 | 6. 质量保障 | GitHub Actions、ESLint、Jest | CI 全自动；缺陷定级与修复决策由人做 | `.github/workflows/ci.yml`、`docs/review-log.md` |
 | 7. 软件交付 | `npm run build:web`、静态托管平台 | 构建可脚本化；发布与线上验收由人触发 | 线上地址、README 第七节 |
@@ -451,6 +451,19 @@ npm run cli -- report   # 打开生成的 report.html 查看看板
 | 过程报告 | 内联 iframe 预览、一键导出独立 HTML 报告 | `report.ts` |
 
 界面状态保存在浏览器 `localStorage`（键 `peer-review-web:v1`），首次打开加载内置演示数据，右上角可一键重置。`web/state.ts`（状态迁移）与 `web/render.ts`（渲染）均为纯函数并有单元测试覆盖，`web/main.ts` 只负责 DOM 事件绑定。
+
+### 界面截图
+
+以下截图来自实际运行的线上版本（<https://37s37qtdifl2rsyv1aw.traesite.cn>），验收过程记录见 [docs/acceptance.md](./docs/acceptance.md)。
+
+| 总览页：统计卡片、排名、柱状图、雷达图 | 组队与角色：人数上限拦截（A-06 修复后） |
+| :---: | :---: |
+| <img src="./docs/evidence/A-05-overview.png" width="520" alt="总览页"> | <img src="./docs/evidence/A-06-team-fixed.png" width="520" alt="组队与角色"> |
+
+| 互评：三维量表与加权总分 | 过程报告：导出独立 HTML |
+| :---: | :---: |
+| <img src="./docs/evidence/A-11-review.png" width="520" alt="互评页"> | <img src="./docs/evidence/A-14-report.png" width="520" alt="过程报告"> |
+
 
 ---
 
