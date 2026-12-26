@@ -55,9 +55,10 @@ flowchart TD
         T["types.ts<br/>数据契约（唯一事实来源）"]
     end
 
-    subgraph I["基础设施层"]
+    subgraph I["基础设施与运行环境"]
         ST["store.ts<br/>JSON 读写"]
-        SV["scripts/serve.js<br/>零依赖静态服务器"]
+        SV["scripts/serve.js<br/>本地开发服务器"]
+        HOST["静态托管平台<br/>HTTPS 公网访问<br/>站点根目录 = web/"]
     end
 
     U --> CLI
@@ -70,6 +71,7 @@ flowchart TD
     WEBS --> D
     D --> T
     WEBM --> SV
+    WEBM --> HOST
 ```
 
 ### 2.2 分层职责
@@ -82,6 +84,30 @@ flowchart TD
 | 基础设施层 | 文件读写与静态资源托管 | 不得包含业务规则 |
 
 这条边界是可测试性的前提：因为领域层不碰文件与 DOM，才可能在不启动界面的情况下用 177 个用例覆盖全部业务规则。
+
+### 2.3 部署架构
+
+```text
+tsc -p tsconfig.web.json          npm run build:web
+        │
+        ▼
+web/build/**  +  web/index.html  +  web/styles.css
+        │
+        ▼
+静态托管平台（HTTPS、公网可见）
+        │
+        ▼
+访问者浏览器 ──► localStorage（键 peer-review-web:v1，各访问者独立）
+```
+
+| 项 | 说明 |
+| --- | --- |
+| 站点根目录 | `web/`（不是 `web/build/`，因为 `index.html` 内部引用 `./build/web/main.js`） |
+| 构建产物 | `web/build/` 已被 `.gitignore` 忽略，部署前必须执行 `npm run build:web` |
+| 服务端 | 无。`scripts/serve.js` 仅用于本地开发，线上不部署 |
+| 数据存储 | 浏览器 `localStorage`，无共享后端 |
+| 资源引用 | 全部为相对路径，编译产物 import 均带 `.js` 扩展名，可直接静态托管 |
+| 线上地址 | `https://37s37qtdifl2rsyv1aw.traesite.cn` |
 
 ---
 
@@ -179,6 +205,7 @@ npm run cli -- review --reviewer m1 --reviewee m2 --contribution 5 ...
 | D-04 | CLI 与 Web 共用领域层，表现层各自独立 | 只做 Web，或只做 CLI | 领域层一次实现即可同时获得命令行与可交互演示，评审时可现场操作 |
 | D-05 | 用异常类表达业务规则违反 | 统一返回 `{ ok, error }` 结果对象 | 【待你补充】 |
 | D-06 | 异常互评只标记、不自动改分 | 直接按异常分数折算惩罚 | 自动改分难以解释且易误伤；标记后由教师复核更符合真实评分场景 |
+| D-07 | 采用纯静态部署，不引入后端与共享存储 | 增加极简 Node 服务端，让所有访问者共享同一份数据 | 静态部署零运维、零成本，且领域层与表现层已完全解耦，无需改动即可上线；代价是数据不共享，因此内置了完整演示数据，保证首次打开即可看到有数据的界面 |
 
 ---
 
