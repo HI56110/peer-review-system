@@ -10,6 +10,9 @@ module.exports = tseslint.config(
       'web/build/**',
       'eslint.config.js',
       'jest.config.js',
+      // 汇报材料及其第三方运行时，非产品源码
+      'midterm-deck/**',
+      '.trae-html-share-packages/**',
     ],
   },
   js.configs.recommended,
