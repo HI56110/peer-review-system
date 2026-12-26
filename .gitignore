@@ -19,3 +19,5 @@ assignment.docx
 # 运行时数据与生成报告
 data/
 report.html
+# 编辑器生成的共享资源副本
+.trae-html-share-packages/
