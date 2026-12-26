@@ -37,6 +37,19 @@ export function assertTeamSize(memberIds: string[], config: TeamConfig): void {
 }
 
 /**
+ * 校验是否还能再添加一名成员。
+ * 只检查上限：添加过程中人数可能低于下限，此时不应阻止继续添加。
+ */
+export function assertCanAddMember(currentCount: number, config: TeamConfig): void {
+  validateTeamConfig(config);
+  if (currentCount + 1 > config.maxSize) {
+    throw new TeamError(
+      `小组人数已达上限 ${config.maxSize} 人，无法继续添加：${currentCount} 人 → ${currentCount + 1} 人`,
+    );
+  }
+}
+
+/**
  * 校验当前是否仍可组队：人数合法、未超过截止时间、成员不重复且无空 ID。
  * now 由调用方传入，保证函数可测试（不依赖系统时钟）。
  */
