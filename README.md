@@ -141,19 +141,8 @@
 
 > **本项目落点**：阶段一对应 `docs/spec.md` 与 Issue 模板；阶段二对应 `docs/design.md` 的架构图与接口；阶段三对应 `src/`、`web/`；阶段四对应 6 个分支与 9 个 PR；阶段五对应 `tests/`、`.github/workflows/ci.yml` 与 `docs/test-report.md`；阶段六对应 [第七节](#七部署与线上访问) 的线上地址与部署说明。
 
-### 1.3 工具衔接与自动化分界
 
-| 阶段 | 使用工具 | 自动化 / 人工 | 仓库中的产物 |
-| --- | --- | --- | --- |
-| 1. 需求分析 | GitHub Issues、Trae | 人决定范围与优先级；AI 辅助查漏与改写 | `docs/spec.md`、`.github/ISSUE_TEMPLATE/` |
-| 2. 软件设计 | Trae、TypeScript、绘图工具 | 人定架构与取舍；AI 生成架构图与接口草稿 | `docs/design.md`、`src/types.ts` |
-| 3. 编码实现 | Trae、tsc、ESLint | AI 生成代码；人审契约、审实现、拒绝不合理改动 | `src/`、`web/`、[CONTRIBUTING.md](./CONTRIBUTING.md) |
-| 4. 版本管理 | Git、GitHub PR | 人审查并批准合并；AI 不推送、不合并 | 6 个分支（`feat/*`、`docs/*`）、9 个 PR、2 个 tag、`docs/review-log.md` |
-| 5. 软件测试 | Jest + ts-jest、浏览器 | 单元测试与覆盖率自动；功能验收人工执行 | `tests/`、`docs/test-report.md`、`docs/acceptance.md` |
-| 6. 质量保障 | GitHub Actions、ESLint、Jest | CI 全自动；缺陷定级与修复决策由人做 | `.github/workflows/ci.yml`、`docs/review-log.md` |
-| 7. 软件交付 | `npm run build:web`、静态托管平台 | 构建可脚本化；发布与线上验收由人触发 | 线上地址、README 第七节 |
-
-### 1.5 阶段推进规则
+### 1.3 阶段推进规则
 
 - **门禁式推进**：当前阶段的验收条件未满足，不进入下一阶段；验收失败则回到本阶段修正。
 - **契约先行**：设计阶段先冻结 `types.ts`，编码阶段不得擅自新增字段；确需变更时先改契约并同步测试。
@@ -164,20 +153,26 @@
 
 ## 二、工具链清单
 
-| 能力 | 选型 | 说明 |
+| 阶段 | 能力与选型 | 自动化 / 人工分界 | 仓库中的落点 |
+| --- | --- | --- | --- |
+| ① 需求分析<br>（1.2 阶段一） | 需求与任务管理：**GitHub Issues**，Issue 模板内置 Given-When-Then 验收标准；需求拆解与改写：**Trae** | 人工决定需求范围、优先级与业务规则；AI 辅助查漏、补边界场景并改写为可验证契约 | `docs/spec.md`、`.github/ISSUE_TEMPLATE/` |
+| ② 软件设计<br>（1.2 阶段二） | 架构与接口草稿：**Trae**；类型契约：**TypeScript**（以类型定义替代 JSON Schema，无后端故无 API 规范）；图稿：绘图工具 + SVG | 人工定架构、模块边界与取舍，并冻结契约；AI 生成架构图、接口草稿与界面原型 | `docs/design.md`、`src/types.ts`、`workflow_diagram.svg`、`docs/prototype.svg` |
+| ③ 编码实现<br>（1.2 阶段三） | 开发环境：**VS Code / Trae IDE**；AI 结对编程：**Trae**（AI 原生 IDE，上下文含 `prompt_contract.md`）；语言与运行时：**TypeScript（`strict`，禁 `any`）+ Node.js ≥ 18**；静态检查：**ESLint 9（flat config）+ tsc**；界面层：**原生 TypeScript + ES Module（零依赖）** | AI 生成代码、补全与重构建议；人工审契约、审实现、拒绝不合理改动，并在本地运行调试 | `src/`、`web/`、`tsconfig.json`、`tsconfig.web.json`、`eslint.config.js`、[CONTRIBUTING.md](./CONTRIBUTING.md) |
+| ④ 版本管理<br>（1.2 阶段四） | **Git + GitHub PR**（Merge commit 保留细粒度历史）；规范：**Conventional Commits** + PR 模板 + 分支策略 | 人工审查、批准合并并解决冲突；AI 只产出提交信息与 PR 描述草稿，**不执行 push、不合并** | 6 个分支（`feat/*`、`docs/*`）、8 个 PR、2 个 tag、`.github/pull_request_template.md`、`CONTRIBUTING.md`、`docs/review-log.md` |
+| ⑤ 软件测试<br>（1.2 阶段五） | 测试框架：**Jest + ts-jest**，用例位于 `tests/*.test.ts` 并按 Given-When-Then 命名；覆盖率：`jest --coverage`（text + lcov） | 单元测试与覆盖率数据由命令自动产出；测试是否充分、边界与异常是否覆盖，由人工判定 | `tests/`、`jest.config.js`、`docs/test-report.md`、`docs/acceptance.md` |
+| ⑥ 质量保障<br>（1.2 阶段五） | CI 流水线：**GitHub Actions**，PR 触发 `typecheck → lint → test --coverage → build:web`；门禁规则见第十节 | CI 全自动执行并以红灯阻断合并；缺陷定级、修复决策与是否放行由人工做 | `.github/workflows/ci.yml`、`docs/review-log.md`、第十节质量门禁 |
+| ⑦ 软件交付<br>（1.2 阶段六） | 构建：`npm run build:web`（`tsc -p tsconfig.web.json` + ESM 后缀修正脚本）；本地预览：`scripts/serve.js`（Node 原生 `http`）；托管：静态站点平台 | 构建与产物生成可脚本化、可重复执行；发布动作、环境检查与线上功能验收由人工触发 | 第七节线上地址与部署步骤、`web/build/`（构建产物，不入库） |
+
+**两项横跨全阶段的约束**：
+
+| 类别 | 选型 | 作用范围 |
 | --- | --- | --- |
-| 需求与任务管理 | **GitHub Issues** | Issue 模板内置 Given-When-Then 验收标准 |
-| 开发环境 | **VS Code + Git + GitHub** | 必选基础环境 |
-| AI 编程助手 | **Trae** | AI 原生 IDE，内置 AI 编程助手 |
-| 语言与运行时 | **TypeScript + Node.js** | `strict` 模式，禁止 `any` |
-| 测试框架 | **Jest + ts-jest** | 单元测试与覆盖率 |
-| 代码检查 | **ESLint 9（flat config）+ tsc** | 静态检查与类型校验 |
-| CI 流水线 | **GitHub Actions** | PR 触发：typecheck → lint → test → build |
-| 前端界面 | **原生 TypeScript + ES Module（零依赖）** | 独立 `tsconfig.web.json` 编译，浏览器直接运行 |
-| 全局 AI 规范 | [prompt_contract.md](./prompt_contract.md) | 约束 AI 的行为边界 |
+| 开发环境 | VS Code + Git + GitHub | ①–⑦ 全流程的基础环境，本地编辑、版本控制与远程协作均依赖于此 |
+| 全局 AI 规范 | [prompt_contract.md](./prompt_contract.md) | 约束 ①–④、⑥ 中 AI 的行为边界：技术栈不可擅改、契约不可绕过、禁止刷绿测试、禁止伪造 CI 结果 |
+
+**自动化分界的总体原则**：凡是**可判定、可重复**的检查（类型、格式、测试、构建、CI 状态）一律交给工具自动执行并让其失败即阻断；凡是**需要取舍**的判断（需求范围、架构选型、测试充分性、缺陷严重度、是否发布）一律保留在人工。AI 在每一阶段只做"生成与建议"，写操作与合入决策始终由人完成。
 
 ---
-
 ## 三、需求契约（Given-When-Then）
 
 本项目采用**契约驱动**：每个功能在实现前先明确验收标准，单元测试与之一一对应。
